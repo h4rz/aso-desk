@@ -1,0 +1,19 @@
+# Your data: the database, the Apple Ads session and the request lock
+data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+.apple_ads_session.json
+.apple_ads_session.tmp
+.apple_ads_password
+.apple_ads_password.tmp
+.apple.lock
+# Local secrets, if you keep any next to the code
+*.password
+.env
+# Python
+.venv/
+__pycache__/
+*.pyc
+# OS
+.DS_Store

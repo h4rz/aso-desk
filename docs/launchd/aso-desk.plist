@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Keeps the desk running on macOS: starts at login, restarts if it stops.
+  Install (from the repo folder):
+    sed -e "s|__REPO__|$PWD|g" -e "s|__HOME__|$HOME|g" docs/launchd/aso-desk.plist \
+      > ~/Library/LaunchAgents/io.github.aso-desk.plist
+    launchctl load ~/Library/LaunchAgents/io.github.aso-desk.plist
+  Restart: launchctl kickstart -k gui/$(id -u)/io.github.aso-desk
+  Remove:  launchctl unload ~/Library/LaunchAgents/io.github.aso-desk.plist
+  Add any ASO_DESK_* settings (see the README) under EnvironmentVariables.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>io.github.aso-desk</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__REPO__/.venv/bin/python</string>
+    <string>__REPO__/desk/server.py</string>
+  </array>
+  <key>WorkingDirectory</key><string>__REPO__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>PYTHONUNBUFFERED</key><string>1</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/aso-desk.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/aso-desk.log</string>
+</dict>
+</plist>

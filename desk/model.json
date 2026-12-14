@@ -1,0 +1,71 @@
+{
+ "hints": {
+  "table": [
+   {
+    "depthMax": 3,
+    "posMax": null,
+    "value": 56,
+    "n": 28
+   },
+   {
+    "depthMax": 4,
+    "posMax": null,
+    "value": 32,
+    "n": 17
+   },
+   {
+    "depthMax": 6,
+    "posMax": null,
+    "value": 23,
+    "n": 40
+   },
+   {
+    "depthMax": 8,
+    "posMax": null,
+    "value": 24,
+    "n": 27
+   },
+   {
+    "depthMax": 99,
+    "posMax": null,
+    "value": 22,
+    "n": 13
+   }
+  ],
+  "never": 5,
+  "err": 8,
+  "accuracy": {
+   "heldOut": {
+    "n": 60,
+    "mean": 7.5,
+    "median": 4,
+    "p80": 14,
+    "within10": 77
+   },
+   "heldOutBands": 75,
+   "trackedKeywords": {
+    "n": 87,
+    "mean": 8.6,
+    "median": 3,
+    "p80": 18,
+    "within10": 62
+   },
+   "trackedBands": 60,
+   "guessTheMedian": {
+    "n": 60,
+    "mean": 13.5,
+    "median": 14,
+    "p80": 17,
+    "within10": 43
+   },
+   "trainedOn": 140
+  }
+ },
+ "weekly": {
+  "a": -6.66,
+  "b": 1.129,
+  "err": 2,
+  "n": 25,
+  "mean": 2.5
+ }
+}

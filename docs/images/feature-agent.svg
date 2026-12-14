@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img" aria-label="An agent calling ASO desk's MCP tools">
+  <title>An agent calling ASO desk's MCP tools</title>
+  <rect width="520" height="330" rx="14" fill="#1b1b1f"/>
+  <circle cx="26" cy="24" r="6" fill="#3a3a42"/><circle cx="46" cy="24" r="6" fill="#3a3a42"/><circle cx="66" cy="24" r="6" fill="#3a3a42"/>
+  <text x="24" y="72" font-size="17" fill="#e8e8ec">&gt; Find low-difficulty keywords</text>
+  <text x="24" y="96" font-size="17" fill="#e8e8ec">  for my meditation app and</text>
+  <text x="24" y="120" font-size="17" fill="#e8e8ec">  draft a subtitle.</text>
+  <text x="24" y="168" font-size="16" fill="#8d8d97">aso · <tspan fill="#5eead4">keyword_suggestions</tspan></text>
+  <text x="24" y="198" font-size="16" fill="#8d8d97">aso · <tspan fill="#5eead4">keyword_difficulty</tspan></text>
+  <text x="24" y="228" font-size="16" fill="#8d8d97">aso · <tspan fill="#5eead4">get_app_keywords</tspan></text>
+  <text x="24" y="258" font-size="16" fill="#8d8d97">aso · <tspan fill="#5eead4">app_plan</tspan></text>
+  <text x="24" y="302" font-size="16" fill="#e8e8ec">● The best openings, and a subtitle draft…</text>
+</svg>

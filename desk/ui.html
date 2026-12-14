@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151619">
+<meta name="color-scheme" content="dark light">
+<title>ASO desk</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ASO desk">
+<link rel="stylesheet" href="/static/app.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('asodesk.theme') || 'dark'</script>
+</head>
+<body>
+<button class="skip" data-act="skip">Skip to content</button>
+<div id="root"><p class="loading" role="status" style="padding:48px">Opening the desk…</p></div>
+<noscript><p style="padding:48px">ASO desk needs JavaScript.</p></noscript>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

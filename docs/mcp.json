@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aso": {
+      "command": "/ABSOLUTE/PATH/TO/aso-desk/.venv/bin/python",
+      "args": ["/ABSOLUTE/PATH/TO/aso-desk/mcp_server.py"]
+    }
+  }
+}
