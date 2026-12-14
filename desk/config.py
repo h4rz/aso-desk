@@ -45,5 +45,5 @@ OFFLINE = _env("ASO_DESK_OFFLINE") == "1"
 
 def budget():
     """Apple requests allowed per rolling 24 hours (read each time, so tests can change it)."""
-    return int(_env("ASO_DESK_BUDGET", "300"))
+    return int(_env("ASO_DESK_BUDGET", "1000"))
 

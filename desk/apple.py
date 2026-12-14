@@ -8,7 +8,7 @@ Rules (shared with other tools on this machine, so be gentle):
 - at least GAP seconds between any two requests, across processes;
 - a 429 or 403 stops that source for 30 minutes;
 - at most `budget` requests per rolling 24 hours (ASO_DESK_BUDGET, default
-  300), except the daily batched app lookup (one request for every rival).
+  1000), except the daily batched app lookup (one request for every rival).
 Answers are cached, so asking twice costs nothing.
 """
 
@@ -73,7 +73,7 @@ BUDGET_RANGE = (10, 10000)  # at 3 s apart, 28,800 requests is the most a day ca
 
 def budget():
     """Requests allowed per rolling 24 hours: the one set in the app
-    (POST /api/settings), else ASO_DESK_BUDGET, else 300."""
+    (POST /api/settings), else ASO_DESK_BUDGET, else 1000."""
     got = (cached_only("state", "settings") or {}).get("dailyBudget")
     return int(got) if got else config.budget()
 

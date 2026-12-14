@@ -181,7 +181,7 @@ All optional environment variables.
 |---|---|---|
 | `ASO_DESK_DATA_DIR` | `./data` | Database and Apple Ads session |
 | `ASO_DESK_HOST` / `ASO_DESK_PORT` | `127.0.0.1` / `9090` | Where the web app listens (no login: keep it local) |
-| `ASO_DESK_BUDGET` | `300` | App Store requests per rolling 24 hours (also settable in the app: `POST /api/settings`). The daily rank refresh needs about one per unique keyword and country, so raise it past that number for big lists |
+| `ASO_DESK_BUDGET` | `1000` | App Store requests per rolling 24 hours (also settable in the app: `POST /api/settings`). The daily rank refresh needs about one per unique keyword and country, so raise it past that number for big lists |
 | `ASO_DESK_DAILY_HOUR` | `6` | Hour of the daily refresh |
 | `ASO_DESK_APPLE_ID` | – | Apple ID email for Apple Ads |
 | `ASO_DESK_KEYCHAIN_SERVICE` | `aso-desk-apple-ads` | macOS Keychain item with its password |

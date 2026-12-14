@@ -459,7 +459,7 @@ class Settings(unittest.TestCase):
         core.save_settings({"dailyBudget": None})
 
     def test_budget_from_the_api(self):
-        self.assertEqual(core.settings()["dailyBudget"], 300)
+        self.assertEqual(core.settings()["dailyBudget"], 1000)
         got = server.post("/api/settings", {"dailyBudget": 2000})
         self.assertEqual((got["dailyBudget"], got["dailyBudgetFrom"]), (2000, "app"))
         self.assertEqual(apple.budget(), 2000)
@@ -467,7 +467,7 @@ class Settings(unittest.TestCase):
             self.assertRaises(ValueError, core.save_settings, {"dailyBudget": bad})
         self.assertEqual(apple.budget(), 2000)
         core.save_settings({"dailyBudget": None})
-        self.assertEqual(apple.budget(), 300)
+        self.assertEqual(apple.budget(), 1000)
         # spacing and the pause after a 429/403 are not settings
         self.assertEqual((apple.GAP, apple.COOLDOWN, got["minGapSeconds"]), (3.0, 1800, 3.0))
 
