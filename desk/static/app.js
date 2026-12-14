@@ -150,6 +150,26 @@ function togglePin(id) {
   savePrefs({ pins: S.prefs.pins }); flash(`${on ? 'Unpinned' : 'Pinned'} ${app(id)?.shortName || ''}`);
 }
 
+/* Drag a pinned app (rail or library) onto another to reorder. Renders wait until the drag ends. */
+const dropMark = () => $$('.drop-before,.drop-after').forEach(n => n.classList.remove('drop-before', 'drop-after'));
+document.addEventListener('dragstart', e => {
+  const el = e.target.closest?.('[data-pin]'); if (!el) return;
+  S.drag = el.dataset.pin; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', S.drag);
+});
+document.addEventListener('dragover', e => {
+  const el = S.drag && e.target.closest?.('[data-pin]'); if (!el) return;
+  e.preventDefault(); const r = el.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+  dropMark(); if (el.dataset.pin !== S.drag) el.classList.add(after ? 'drop-after' : 'drop-before');
+});
+document.addEventListener('drop', e => {
+  const el = S.drag && e.target.closest?.('[data-pin]'); if (!el) return;
+  e.preventDefault(); const id = S.drag, to = el.dataset.pin, r = el.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+  S.drag = null; dropMark(); if (id === to) return render();
+  const p = pinIds().filter(x => x !== id); p.splice(p.indexOf(to) + (after ? 1 : 0), 0, id);
+  S.prefs.pins = p; savePrefs({ pins: p });
+});
+document.addEventListener('dragend', () => { if (!S.drag) return; S.drag = null; dropMark(); render(); });
+
 /* ---------- flash (with undo) ---------- */
 function flash(msg, undo) {
   S.flash = { msg, undo }; clearTimeout(flash.t);
@@ -186,7 +206,7 @@ function rail() {
   const btn = (a, sz, cls) => `<button class="rail-btn ${cls}" data-act="open-app" data-id="${a.appId}" aria-current="${r.app === a.appId ? 'page' : 'false'}" title="${esc(a.shortName)}${cls.includes('rec') ? ' (recent)' : ''}" aria-label="${esc(a.shortName)}${cls.includes('rec') ? ', recent' : ''}">${ic(a.icon, sz, a.name)}</button>`;
   const pins = pinned(), rec = recentApps();
   return `<nav class="rail" aria-label="Apps"><img class="logo" src="${LOGO}" width="30" height="30" alt="ASO desk">
-    ${pins.length ? `<span class="rl" aria-hidden="true">Pinned</span>${pins.map((a, i) => btn(a, 38, 'pin' + (i > 2 ? ' m-hide' : ''))).join('')}` : ''}
+    ${pins.length ? `<span class="rl" aria-hidden="true">Pinned</span>${pins.map((a, i) => `<div class="pind${i > 2 ? ' m-hide' : ''}" draggable="true" data-pin="${a.appId}">${btn(a, 38, 'pin')}</div>`).join('')}` : ''}
     ${rec.length ? `<span class="rl extra" aria-hidden="true">Recent</span>${rec.map(a => btn(a, 30, 'rec')).join('')}` : ''}
     <span class="sep"></span>
     <button class="rail-btn" data-act="lib" aria-expanded="${S.lib}" title="Library: all ${plural(n, 'app')}" aria-label="Library, ${plural(n, 'app')}">${I.lib}</button><span class="lbl" aria-hidden="true">${plural(n, 'app')}</span>
@@ -222,7 +242,7 @@ function libGroups() {
 function libPanel() {
   if (!S.lib) return '';
   const n = (S.apps || []).length, sorts = [['name', 'Name'], ['top10', 'Most in top 10'], ['added', 'Newest']];
-  const row = (a, g) => `<div class="rw"><button class="la" data-act="open-app" data-id="${a.appId}" aria-current="${S.route.app === a.appId ? 'page' : 'false'}">${ic(a.icon, 32, a.name)}<b>${esc(a.shortName)}${g.kind !== 'pinned' && isPinned(a.appId) ? `<span class="pinmark" title="Pinned">${I.pin}</span>` : ''}</b><small>${a.topTen}/${a.keywordCount} top 10</small></button>${moreBtn(a)}</div>`;
+  const row = (a, g) => `<div class="rw"${g.kind === 'pinned' ? ` draggable="true" data-pin="${a.appId}"` : ''}><button class="la" data-act="open-app" data-id="${a.appId}" aria-current="${S.route.app === a.appId ? 'page' : 'false'}">${ic(a.icon, 32, a.name)}<b>${esc(a.shortName)}${g.kind !== 'pinned' && isPinned(a.appId) ? `<span class="pinmark" title="Pinned">${I.pin}</span>` : ''}</b><small>${a.topTen}/${a.keywordCount} top 10</small></button>${moreBtn(a)}</div>`;
   let libHead = false;
   const groups = libGroups().map(g => {
     const open = g.kind !== 'folder' || !S.closed.has(g.name);
@@ -744,7 +764,7 @@ function view() {
 }
 let rendering = false;
 function render() {
-  if (rendering) return; rendering = true;
+  if (rendering || S.drag) return; rendering = true;
   try {
     const act = document.activeElement, key = act?.dataset?.focuskey, ss = act?.selectionStart, se = act?.selectionEnd;
     const main = $('main'), top = main?.scrollTop, wy = scrollY;

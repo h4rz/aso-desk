@@ -244,6 +244,9 @@ body{overflow:hidden}
 .rail-btn[aria-current=page]{background:var(--raised)}
 .rail-btn[aria-current=page]::after{content:"";position:absolute;left:-12px;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--accent)}
 .rail-btn .ic{border-radius:11px}
+[data-pin]{position:relative}[data-pin]:active{cursor:grabbing}
+.drop-before::before,.drop-after::after{content:"";position:absolute;left:4px;right:4px;height:3px;border-radius:2px;background:var(--accent);pointer-events:none;z-index:2}
+.drop-before::before{top:-3px}.drop-after::after{bottom:-3px}
 .rail .sep{width:32px;height:1px;background:var(--line-strong);margin:6px 0}
 .rail .lbl{font-size:10.5px;color:var(--muted);margin-top:-2px}
 .rail .grow{flex:1}
