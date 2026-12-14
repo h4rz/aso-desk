@@ -460,6 +460,12 @@ ICONS = {"/icon.png": "icon.png", "/icon-192.png": "icon-192.png", "/icon-32.png
          "/icon-maskable.png": "icon-maskable.png", "/apple-touch-icon.png": "apple-touch-icon.png"}
 
 
+class Server(ThreadingHTTPServer):
+    # The page fires many requests at once; behind a reverse proxy (HTTP/2 or 3 in front,
+    # a new connection per request behind) the default backlog of 5 resets the extras.
+    request_queue_size = 128
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):  # keep the log for our own lines
         pass
@@ -526,7 +532,7 @@ def main():
     while True:
         for addr in list(waiting):
             try:
-                s = ThreadingHTTPServer((addr, PORT), Handler)
+                s = Server((addr, PORT), Handler)
             except OSError as e:
                 if not getattr(main, "warned", None):
                     log(f"can't listen on {addr}:{PORT} yet: {e}")
